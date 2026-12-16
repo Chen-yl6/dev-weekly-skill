@@ -1,0 +1,19 @@
+[project]
+name = "dev-weekly-skill"
+version = "0.1.0"
+description = "Local Git activity reports for Codex"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
