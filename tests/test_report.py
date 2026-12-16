@@ -50,4 +50,30 @@ def test_export(tmp_path):
     main(args)
     assert len(list(out.iterdir())) == 4
     for path in out.iterdir():
-        assert "item 2" in path.read_text(encoding="utf-8")
+        content = path.read_text(encoding="utf-8")
+        assert "item 2" in content and "全部作者" in content
+
+
+def test_personal_template(tmp_path):
+    repo = make_repo(tmp_path / "sample")
+    template = tmp_path / "custom.md"
+    template.write_text("# $title\n$projects", encoding="utf-8")
+    out = tmp_path / "out"
+    main(
+        [
+            str(repo),
+            "--author",
+            "Alex",
+            "--start",
+            "2026-04-08",
+            "--end",
+            "2026-04-08",
+            "--template",
+            str(template),
+            "--out",
+            str(out),
+        ]
+    )
+    report = next(out.glob("*.md")).read_text(encoding="utf-8")
+    assert "指定作者" in report and "Alex" not in report
+    assert "item 2" in report and "item 1" not in report

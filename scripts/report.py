@@ -3,6 +3,7 @@
 import argparse
 import html
 import re
+import sys
 from datetime import date
 from pathlib import Path
 from string import Template
@@ -141,7 +142,8 @@ def main(argv=None):
                 print(warning)
             notes.extend(items)
         template = Template(args.template.read_text(encoding="utf-8-sig"))
-        md = render(projects, start, end, title, notes, template)
+        scope = "指定作者" if args.author else "全部作者"
+        md = render(projects, start, end, f"{title} · {scope}", notes, template)
         args.out.mkdir(parents=True, exist_ok=True)
         formats = ["md", "html"] if args.format == "both" else [args.format]
         for ext in formats:
@@ -162,4 +164,5 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     main()
