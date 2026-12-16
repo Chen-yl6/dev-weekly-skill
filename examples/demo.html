@@ -1,20 +1,63 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>DevWeekly</title>
-<style>body{margin:0;background:#f4f6f9;color:#172c42;font:16px/1.7 system-ui}
-main{max-width:740px;margin:4vw auto;padding:5vw;background:white;border-top:6px solid #087568;overflow-wrap:anywhere}
-h1{margin:0;font-size:2rem}h2{border-top:1px solid #dae4e9;padding-top:1em;margin-top:1.6em}
-h3{color:#087568;font-size:1rem;margin-bottom:.4em}p{color:#4a6172}div{margin:.4em 0}
-@media print{main{padding:0}h2,h3{break-after:avoid}}</style><main><h1>开发周报 · 模拟数据</h1>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevWeekly · 开发报告</title>
+<style>
+* { box-sizing: border-box }
+body {
+  margin: 0; background: #edf2f4; color: #183347;
+  font: 16px/1.65 system-ui, "Microsoft YaHei", sans-serif;
+}
+main {
+  margin: 28px auto; max-width: 900px; padding: 36px 52px 46px;
+  background: #fff; border-top: 5px solid #116b61; overflow-wrap: anywhere;
+  box-shadow: 0 4px 24px #14323f0a;
+}
+header { font-size: 14px; font-weight: 700; color: #116b61; letter-spacing: .06em }
+h1, h2, h3, p { margin: 0 }
+h1 { margin: 4px 0; font-size: 30px; line-height: 1.4 }
+p { font-size: 14px; color: #526579; margin: 5px 0 }
+h2 { margin-top: 24px; padding-top: 16px; border-top: 1px solid #d6e1e4; font-size: 21px }
+h2 + p { font-variant-numeric: tabular-nums }
+h3 { margin: 15px 0 4px; color: #116b61; font-size: 15px }
+div { padding: 3px 0 3px 17px; position: relative; display: flex; gap: 10px; align-items: baseline }
+div::before { content: "•"; color: #257c72; position: absolute; left: 0 }
+small { margin-left: auto; font: 13px/1.6 Consolas, monospace; color: #51667c; flex-shrink: 0; max-width: 40% }
+.pending { color: #864809; font-size: 17px; margin-bottom: 6px }
+.pending + div { padding: 12px 14px; background: #fff7e9; border-left: 3px solid #cc8837 }
+.pending + div::before { content: none }
+@media (max-width: 700px) {
+  main { margin: 0; padding: 24px 20px }
+  h1 { font-size: 24px }
+  div, small { display: block; max-width: none }
+}
+@media print {
+  body { background: white }
+  main { margin: 0; padding: 12pt 0; max-width: none; box-shadow: none }
+  h1, h2, h3, h2 + p { break-after: avoid }
+  div { break-inside: avoid }
+}
+</style>
+</head>
+<body>
+<main>
+<header>DevWeekly</header>
+<h1>开发周报 · 模拟数据</h1>
 <p>2026-03-02 至 2026-03-04 · 根据 Git 作者日期统计，提交记录不代表已上线或通过验收。</p>
 <h2>note-demo</h2>
 <p>2 条非合并提交，文件变更共 4 次，新增 54 行，删除 8 行。</p>
 <h3>新功能</h3>
-<div>• feat: 增加笔记按标签筛选（03-04 demo001）</div>
+<div>feat: 增加笔记按标签筛选（03-04 demo001）</div>
 <h3>测试</h3>
-<div>• test: 覆盖空标签（03-04 demo002）</div>
+<div>test: 覆盖空标签（03-04 demo002）</div>
 <h2>sync-demo</h2>
 <p>2 条非合并提交，文件变更共 3 次，新增 15 行，删除 4 行。</p>
 <h3>修复</h3>
-<div>• fix: 忽略重复事件（03-04 demo003）</div>
-<h2>未完成或待核实</h2>
-<div>• sync-demo · wip: 离线重试策略（03-04 demo004）</div></main></html>
+<div>fix: 忽略重复事件（03-04 demo003）</div>
+<h2 class="pending">未完成或待核实</h2>
+<div>sync-demo · wip: 离线重试策略（03-04 demo004）</div>
+</main>
+</body>
+</html>

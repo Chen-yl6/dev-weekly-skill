@@ -17,6 +17,9 @@ from scripts.report import classify, main, render, webpage
         ("docs: x", "文档"),
         ("test: y", "测试"),
         ("WIP: x", "待核实"),
+        ("未完成离线重试", "待核实"),
+        ("待办完善文档", "待核实"),
+        ("feat: WIP 本地同步", "待核实"),
     ],
 )
 def test_category(text, kind):
@@ -28,6 +31,13 @@ def test_group():
     report = render({"A": [row, row]}, DAY, DAY, "日报", ["未做"], Template("$projects\n$pending"))
     assert report.count("feat") == 1 and report.count("abc") == 2
     assert "<script>" not in webpage(report)
+
+
+def test_html_evidence():
+    result = webpage("## 未完成或待核实\n- <img>（03-04 abcdef123）")
+    assert "<small>03-04 abcdef123</small>" in result
+    assert "&lt;img&gt;" in result and "<img>" not in result
+    assert "{{content}}" not in result and "<script" not in result
 
 
 def test_export(tmp_path):

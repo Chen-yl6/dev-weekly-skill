@@ -34,7 +34,7 @@ KEYWORDS = {
 
 def classify(subject):
     lowered = subject.lower()
-    if re.search(r"^(wip|todo|待办|未完成)\b|尚未完成|进行中", lowered):
+    if re.search(r"(?:^|[:：]\s*)(?:(?:wip|todo)\b|待办|未完成)|尚未完成|进行中", lowered):
         return "待核实"
     prefix = re.match(r"^(\w+)(?:\([^)]+\))?!?[:：]", lowered)
     if prefix and prefix[1] in KINDS:
@@ -93,6 +93,7 @@ def render(projects, start, end, title, notes, template):
 
 
 def webpage(markdown):
+    """Convert the supported Markdown subset, escaping all user-provided text."""
     lines = []
     for line in markdown.splitlines():
         if not line.strip():
@@ -101,21 +102,19 @@ def webpage(markdown):
         for prefix, heading in [("# ", "h1"), ("## ", "h2"), ("### ", "h3"), ("- ", "div")]:
             if line.startswith(prefix):
                 tag = heading
-                line = ("• " if tag == "div" else "") + line[len(prefix) :]
+                line = line[len(prefix) :]
                 break
-        value = html.escape(re.sub(r"\\(.)", r"\1", line))
-        lines.append(f"<{tag}>{value}</{tag}>")
-    return (
-        """<!doctype html><html lang="zh-CN"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>DevWeekly</title>
-<style>body{margin:0;background:#f4f6f9;color:#172c42;font:16px/1.7 system-ui}
-main{max-width:740px;margin:4vw auto;padding:5vw;background:white;border-top:6px solid #087568;overflow-wrap:anywhere}
-h1{margin:0;font-size:2rem}h2{border-top:1px solid #dae4e9;padding-top:1em;margin-top:1.6em}
-h3{color:#087568;font-size:1rem;margin-bottom:.4em}p{color:#4a6172}div{margin:.4em 0}
-@media print{main{padding:0}h2,h3{break-after:avoid}}</style><main>"""
-        + "\n".join(lines)
-        + "</main></html>\n"
-    )
+        value = html.escape(re.sub(r"\\([\\\x60*_\[\]<>!|])", r"\1", line))
+        if tag == "div":
+            value = re.sub(
+                r"（(\d\d-\d\d [a-f0-9]{9}(?:、\d\d-\d\d [a-f0-9]{9})*)）$",
+                r"<small>\1</small>",
+                value,
+            )
+        extra = ' class="pending"' if tag == "h2" and value == "未完成或待核实" else ""
+        lines.append(f"<{tag}{extra}>{value}</{tag}>")
+    template = DEFAULT.with_name("report.html").read_text(encoding="utf-8")
+    return template.replace("{{content}}", "\n".join(lines))
 
 
 def main(argv=None):

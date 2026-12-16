@@ -72,3 +72,7 @@ def test_session(tmp_path):
     assert session_notes(path, DAY, DAY) == (["TODO fix demo"], "")
     assert "hidden" not in clean("api_key=hidden")
     assert "@" not in clean("fix demo@example.invalid")
+
+
+def test_hide_network_path():
+    assert clean(r"fix: 更新 \\demo\share\log.txt") == "fix: 更新 …"
