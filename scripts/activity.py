@@ -113,21 +113,32 @@ def collect(repos, start, end, author=None):
     return result
 
 
+def user_request(payload):
+    """Only explicit user events. Raw response items may include host instructions."""
+    match payload:
+        case {"type": "user_message", "message": str(message)}:
+            return message
+        case {"type": "item_completed", "item": {"type": "UserMessage", "content": list(parts)}}:
+            for part in parts:
+                match part:
+                    case {"type": "text", "text": str(text)} if text.strip():
+                        return text
+    return ""
+
+
 def session_notes(path, start, end):
-    """Only explicit Codex user_message events, never tool calls or assistant data."""
     notes = []
     try:
         with path.open(encoding="utf-8-sig") as stream:
             for line in stream:
                 try:
                     event = json.loads(line)
-                    payload = event["payload"]
-                    if event["type"] != "event_msg" or payload["type"] != "user_message":
+                    if event["type"] != "event_msg":
                         continue
                     day = datetime.fromisoformat(event["timestamp"]).astimezone().date()
-                    message = payload["message"]
-                    if start <= day <= end and isinstance(message, str) and message.strip():
-                        notes.append(clean(message.splitlines()[0])[:90])
+                    message = user_request(event["payload"])
+                    if start <= day <= end and message.strip():
+                        notes.append(clean(message.strip().splitlines()[0])[:90])
                 except (ValueError, KeyError, TypeError, OverflowError):
                     continue
     except (OSError, UnicodeError):

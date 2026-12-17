@@ -74,5 +74,32 @@ def test_session(tmp_path):
     assert "@" not in clean("fix demo@example.invalid")
 
 
+def test_completed_session_requests(tmp_path):
+    path = tmp_path / "events.jsonl"
+
+    def event(kind, text, day="08", event_type="event_msg"):
+        item = {"type": kind, "content": [{"type": "text", "text": text}]}
+        return json.dumps(
+            {
+                "type": event_type,
+                "timestamp": f"2026-04-{day}T12:00:00",
+                "payload": {"type": "item_completed", "item": item},
+            }
+        )
+
+    rows = [
+        event("UserMessage", "Check tags\nsecond line"),
+        event("UserMessage", "Check tags"),
+        event("UserMessage", "Fix demo@example.invalid"),
+        event("UserMessage", "other day", "07"),
+        event("AgentMessage", "reply"),
+        event("CommandExecution", "output"),
+        event("UserMessage", "host context", event_type="response_item"),
+        event("UserMessage", None),
+    ]
+    path.write_text("\n".join(rows), encoding="utf-8")
+    assert session_notes(path, DAY, DAY) == (["Check tags", "Fix …"], "")
+
+
 def test_hide_network_path():
     assert clean(r"fix: 更新 \\demo\share\log.txt") == "fix: 更新 …"
