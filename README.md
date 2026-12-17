@@ -6,20 +6,31 @@
 
 ## 功能展示
 
-两个演示仓库共四条测试提交。HTML 周报把工作内容放在左侧，日期和短哈希放在右侧，待核实事项单独显示。
+周报按项目和变更类型分组，每条记录都附上日期和提交短哈希。下图用测试数据展示 HTML 版的排版，待核实事项单独列在末尾。
 
-![按项目分组的 HTML 周报，含提交引用和未完成事项](docs/images/html.jpg)
+![HTML 周报中的项目分组、提交记录和待核实事项](docs/images/html.jpg)
+
+**真实周报示例**（2026 年 12 月 14 日至 17 日）
+
+这次汇总了 `repo-reader` 的 11 条提交和 `dev-weekly-skill` 的 8 条提交，仅使用 Git 记录。
+
+[阅读 Markdown 周报](examples/开发周报-2026-12-14-2026-12-17.md) · [查看 HTML 文件](examples/开发周报-2026-12-14-2026-12-17.html)（下载后可离线打开）
 
 <details>
-<summary>查看自然语言调用过程和 Markdown 原文</summary>
+<summary>查看 Codex CLI 调用记录</summary>
 
-下图是一次真实 Codex CLI 测试的调用摘录。为便于阅读，仅展示演示请求、技能响应、实际脚本命令与输出文件，用户目录缩写为 `~`。
+两个仓库放在同一目录下，从 `dev-weekly-skill` 根目录执行。
 
-![Codex 自动识别 dev-weekly 并调用报告脚本](docs/images/skill.jpg)
+```powershell
+codex exec --ephemeral --sandbox workspace-write '用 DevWeekly 汇总 ../repo-reader 和当前仓库中 Chen-yl6 本周的 Git 提交，导出 Markdown 和 HTML 到 weekly 目录。只返回相对路径。'
+```
 
-同次运行导出的 Markdown 原文，可在编辑器中修改后再分享。
+```text
+weekly/开发周报-2026-12-14-2026-12-17.md
+weekly/开发周报-2026-12-14-2026-12-17.html
+```
 
-![演示周报的 Markdown 文件](docs/images/markdown.jpg)
+上方链接指向 `examples` 中的副本，内容与这次导出一致。
 
 </details>
 
